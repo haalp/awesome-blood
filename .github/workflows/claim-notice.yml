@@ -54,7 +54,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Build the list's tools
+      - name: Install the list's tools
         id: tools
         uses: ./.github/actions/blood-tools
 
@@ -65,4 +65,4 @@ jobs:
           SINCE: ${{ inputs.since }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
           PROGRAM: ${{ steps.tools.outputs.program }}
-        run: '"$PROGRAM" claims notify --pr-number "$PR_NUMBER" --since "$SINCE" ${DRY_RUN:+"$DRY_RUN"}'
+        run: '"$PROGRAM" claims notify --pr-number "$PR_NUMBER" --since "$SINCE" --announcement .github/announcement.json ${DRY_RUN:+"$DRY_RUN"}'
